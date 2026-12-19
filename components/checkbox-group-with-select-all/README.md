@@ -1,7 +1,7 @@
 # Checkbox Group with Select All · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a fieldset of three native checkbox options and a Select all checkbox. Set the parent's indeterminate property when some eligible options are selected, checked when all are selected, and unchecked when none are selected. Exclude disabled options from bulk toggles. Preserve names/values for forms and native Space interaction. Emit selected values on odd:change. Verify parent/child synchronization and form reset.

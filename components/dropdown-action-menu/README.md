@@ -1,7 +1,7 @@
 # Dropdown Action Menu · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a named ellipsis trigger and menu of Edit, Duplicate and Remove actions. Implement menuitem roles, roving focus, ArrowUp/Down, Home/End, Enter and Escape; synchronize aria-expanded and unique aria-controls. Disabled items do not activate. Constrain placement to the preview tile and dismiss on outside activation. Return focus when appropriate; emit action values without backend side effects.

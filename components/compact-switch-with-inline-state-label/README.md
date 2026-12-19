@@ -1,7 +1,7 @@
 # Compact Switch with Inline State Label · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a labeled native checkbox with role=switch, a compact track/thumb and adjacent On/Off text derived from checked state through CSS. Keep the overall label target at least 44px even with a smaller track. Preserve Space, form values, disabled state and native change events. Avoid changing the accessible label when toggled. This adds density and explicit status to Toggle Switch.

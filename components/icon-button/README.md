@@ -1,21 +1,25 @@
-# Icon Button · ODD Core 1.0.0
+# Icon Button
 
-Free foundational component. HTML/CSS; no build step, framework, external font or CDN.
+Version 1.0.1 · One Dollar Dev
 
-## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+## Preview
+Open index.html in a browser. The demo's behavior is embedded in that file. All required styling is bundled locally or embedded in the document; no connection to onedollardev.com is needed to display it.
 
-## Behavior and integration
-Icon-only controls require an accessible name. Decorative SVGs are hidden from assistive technology. Connect native click handlers to your application.
+## Add to your project
+Use index.html as the working reference. Copy its component markup, required styles and initialization script together. If styles.css is included, load that local stylesheet before the component markup. Preserve data attributes, IDs and accessible names used by the script. When embedding multiple instances, adapt any document-wide selectors and IDs to avoid collisions. The standalone demo is not a server-side integration or an automatic multi-instance component framework.
 
-## Customize
-Styles use the shared camelCase .odd* classes in odd-core.css with hard-coded values and no CSS variables. Override them with your own selectors after loading odd-core.css. Official blue is #086eea.
+## Customization
+Edit the bundled or embedded CSS to adjust presentation. The primary action matches the blue styling shown in the reference preview. Retain keyboard focus styles and reduced-motion rules when present. Recheck the component after changing CSS or script behavior.
 
-## Instances and lifecycle
-Use native controls and events. When copying radio groups or authored relationship IDs, assign unique names/IDs. No script lifecycle is required.
-
-## Accessibility and browser support
-Semantic elements, visible keyboard focus, readable labels and reduced-motion support. Modern browsers using CSS custom properties; browser-native controls may differ visually. Chromium interaction/reflow checks are documented at the Core root. Safari, Firefox and screen-reader acceptance remain integration checks; this is not a WCAG certification. The preview is a separate self-contained index.php for marketplace display and is intentionally excluded from the download.
+## Included files
+- index.html
+- styles.css
+- LICENSE.txt
+- README.md
+- component.json
 
 ## License
-See LICENSE.txt. MIT licensed; see LICENSE.txt. Assets are original ODD work.
+The existing license is preserved byte-for-byte in LICENSE.txt. Follow its terms, including any attribution and redistribution restrictions.
+
+## Release note
+This version makes the standalone demo match the reviewed live preview styling. It is a new version; the prior 1.0.0 archive remains unchanged.

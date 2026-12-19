@@ -1,1 +1,39 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slider · ODD Core</title><link rel="stylesheet" href="../../odd-core.css"></head><body class="oddScope"><main class="oddDemo"><div class="oddForm oddStack" data-odd-component="slider" data-odd-version="1.0.0"><label class="oddField"><span class="oddLabel">Preview width · <output>60</output>%</span><input class="oddSlider" type="range" name="width" min="0" max="100" step="1" value="60"></label></div></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slider · One Dollar Dev</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Preview composition; shared control appearance remains in styles.css. */
+.oddDemo > .oddForm { width: 100%; max-width: 24rem; }
+.oddDemo .oddLabel { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0.375rem; }
+.oddDemo .oddLabel output { font: inherit; color: #646473; }
+</style>
+</head>
+<body class="oddScope">
+<main class="oddDemo" aria-label="Slider preview"><div class="oddForm oddStack oddPanel" data-odd-component="slider" data-odd-version="1.0.1"><label class="oddField"><span class="oddLabel">Preview width · <output>60</output>%</span><input class="oddSlider" type="range" name="width" min="0" max="100" step="1" value="60"></label></div></main><script>/* ODD Core slider 1.0.0 — no runtime dependencies. */
+(() => {
+ const mounted=new WeakMap();
+ function init(root) {
+  if(mounted.has(root))return mounted.get(root);
+  const controller=new AbortController(),options={signal:controller.signal};
+  const instance=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  const own=(e,selector)=>{const el=e.target.closest(selector);return el&&el.closest('[data-odd-component]')===root?el:null;};
+  function unique(el,part){if(!el.id){do{el.id='oddSlider'+instance+'-'+part+'-'+Math.random().toString(36).slice(2,7);}while(document.getElementById(el.id)!==el);}return el.id;}
+  const relate=(trigger,target,attribute)=>trigger.setAttribute(attribute,unique(target,'panel'));
+  const emit=value=>root.dispatchEvent(new CustomEvent('odd:change',{bubbles:true,detail:{component:'slider',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance,value,source:'user'}}));
+  const input=root.querySelector('input[type="range"]'), output=root.querySelector('output');const update=()=>{output.value=input.value;};update();input.addEventListener('input',update,options);
+  const api={destroy(){controller.abort();mounted.delete(root);}};
+  mounted.set(root,api);
+  root.dispatchEvent(new CustomEvent('odd:ready',{bubbles:true,detail:{component:'slider',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance}}));
+  return api;
+ }
+ window.ODDCore=window.ODDCore||{};
+ window.ODDCore['slider']={init};
+ document.querySelectorAll('[data-odd-component="slider"]').forEach(init);
+})();
+</script>
+</body>
+</html>

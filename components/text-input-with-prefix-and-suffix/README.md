@@ -1,7 +1,7 @@
 # Text Input with Prefix and Suffix · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a wrapping labeled input with currency/text prefix and unit suffix slots inside a shared border. Keep adornments noneditable and associate any essential unit meaning with the accessible description. Let the input flex with min-width:0; preserve focus, disabled and invalid states. Use text input with suitable inputmode rather than falsely enforcing numeric parsing. This is an adorned variation of Text Input.

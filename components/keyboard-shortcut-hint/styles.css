@@ -1,3 +1,176 @@
+/* Standalone base styles for keyboard-shortcut-hint */
+html { box-sizing: border-box; }
+* { box-sizing: inherit; }
+*::before { box-sizing: inherit; }
+*::after { box-sizing: inherit; }
+body { margin: 0; }
+.oddPanel { min-width: 0; max-width: 100%; padding: 1rem; background-color: #ffffff; border: 1px solid #e5e5ec; border-radius: 4px; box-shadow: 0 0 8px rgb(52 54 78 / 10%); }
+.oddButton { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%; padding: 0.45rem 1rem; font-family: inherit; font-size: 0.875rem; font-weight: 500; font-style: normal; line-height: 1.5; letter-spacing: 0.015rem; text-align: center; text-decoration: none; color: #444444; background-color: #ffffff; border: 1px solid #e5e5ec; border-radius: 3px; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.oddButton:focus-visible {
+    outline: 2px solid #086eea;
+    outline-offset: 3px;
+}
+.oddButton:disabled {
+    color: #777777;
+    background-color: #f9f9f9;
+    border: 1px solid #cccccc;
+    text-shadow: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+.oddButton i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+.oddButton { transition: none; }
+}
+.oddCard {
+    width: 20rem;
+    min-width: 0;
+    max-width: 100%;
+    color: #111122;
+    background-color: #ffffff;
+    border: 1px solid #e5e5ec;
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgb(52 54 78 / 10%);
+    overflow-wrap: anywhere;
+}
+:root {--odd-font-body:"Inter",system-ui,sans-serif;--odd-font-ui:"Source Sans 3",system-ui,sans-serif;--odd-ink:#111122;--odd-muted:#596273;--odd-line:#e5e5ec;--odd-surface:#fff;--odd-primary:#086eea;--odd-primary-hover:#0759bd;--odd-primary-soft:#edf4ff;--odd-danger:#b42318;--odd-danger-hover:#912018;--odd-danger-soft:#fff1f0;--odd-danger-line:#f4b4ae;--odd-success:#167447;--odd-success-soft:#edf8f1;--odd-radius:4px}
+:root {
+  /* Typography */
+  --odd-font-sans: "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --odd-font-ui: "Inter", "Source Sans 3", system-ui, sans-serif;
+  --odd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Brand Accent (Override these 3 tokens to re-theme the entire family) */
+  --odd-brand: #086eea;
+  --odd-brand-hover: #065bc4;
+  --odd-brand-active: #054ea8;
+  --odd-brand-soft: #eef5ff;
+  --odd-brand-border: #bfd8fb;
+  --odd-brand-ring: rgba(8, 110, 234, 0.22);
+
+  /* Architectural Neutrals */
+  --odd-surface: #ffffff;
+  --odd-surface-subtle: #f8fafc;
+  --odd-surface-muted: #f1f5f9;
+  --odd-border: #e2e8f0;
+  --odd-border-strong: #cbd5e1;
+  --odd-border-subtle: #eef2f7;
+  --odd-line: #e2e8f0;
+
+  /* Ink */
+  --odd-ink: #0b1220;
+  --odd-ink-secondary: #334155;
+  --odd-muted: #64748b;
+  --odd-faint: #94a3b8;
+
+  /* Semantic Status */
+  --odd-success: #15803d;
+  --odd-success-hover: #166534;
+  --odd-success-bg: #ecfdf5;
+  --odd-success-border: #bbf7d0;
+  --odd-warning: #b45309;
+  --odd-warning-bg: #fffbeb;
+  --odd-warning-border: #fde68a;
+  --odd-danger: #dc2626;
+  --odd-danger-bg: #fef2f2;
+  --odd-danger-border: #fecaca;
+
+  /* Unified Component Geometry */
+  --odd-radius-xs: 6px;
+  --odd-radius-sm: 8px;
+  --odd-radius-md: 12px;
+  --odd-radius-lg: 16px;
+  --odd-radius-pill: 999px;
+
+  /* Modern Layered Elevation */
+  --odd-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.05);
+  --odd-shadow-sm: 0 4px 12px -4px rgba(11, 18, 32, 0.07), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --odd-shadow-md: 0 12px 28px -10px rgba(11, 18, 32, 0.12), 0 2px 6px rgba(11, 18, 32, 0.04);
+  --odd-shadow-lg: 0 20px 44px -14px rgba(11, 18, 32, 0.18);
+
+  /* Motion */
+  --odd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --odd-fast: 150ms;
+}
+[data-odd-theme="dark"] {
+  --odd-brand: #2684ff;
+  --odd-brand-hover: #4c9aff;
+  --odd-brand-active: #1a73e8;
+  --odd-brand-soft: rgba(38, 132, 255, 0.15);
+  --odd-brand-border: rgba(38, 132, 255, 0.35);
+  --odd-brand-ring: rgba(38, 132, 255, 0.32);
+
+  --odd-surface: #131922;
+  --odd-surface-subtle: #0f141c;
+  --odd-surface-muted: #1b2330;
+  --odd-border: #232b36;
+  --odd-border-strong: #334155;
+  --odd-border-subtle: #1b222c;
+  --odd-line: #232b36;
+
+  --odd-ink: #f1f5f9;
+  --odd-ink-secondary: #cbd5e1;
+  --odd-muted: #8b949e;
+  --odd-faint: #647082;
+
+  --odd-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --odd-shadow-sm: 0 6px 16px -6px rgba(0, 0, 0, 0.48);
+  --odd-shadow-md: 0 16px 32px -12px rgba(0, 0, 0, 0.62);
+  --odd-shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.75);
+}
+.oddPanel,
+.oddCard,
+.oddPaidPanel,
+.oddMobilePanel {
+  background-color: var(--odd-surface);
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius-md);
+  box-shadow: var(--odd-shadow-sm);
+  color: var(--odd-ink);
+}
+.oddPanel {
+  padding: 1.25rem;
+}
+.oddButton {
+  border-radius: var(--odd-radius-sm);
+  font-family: var(--odd-font-ui);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--odd-ink);
+  background-color: var(--odd-surface);
+  border: 1px solid var(--odd-border-strong);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+  transition: background-color var(--odd-fast) var(--odd-ease),
+              border-color var(--odd-fast) var(--odd-ease),
+              color var(--odd-fast) var(--odd-ease),
+              box-shadow var(--odd-fast) var(--odd-ease),
+              transform var(--odd-fast) var(--odd-ease);
+}
+.oddButton:hover:not(:disabled) {
+  background-color: var(--odd-surface-subtle);
+  border-color: var(--odd-faint);
+}
+.oddButton:disabled {
+  color: var(--odd-faint);
+  background-color: var(--odd-surface-muted);
+  border-color: var(--odd-border);
+  box-shadow: none;
+}
+.oddButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--odd-brand-ring);
+}
+@media (prefers-reduced-motion: reduce) {
+.oddButton {
+    transition: none;
+  }
+}
+
 /* ODD Style 1.0.0 — tokens are opt-in; no global :root mutation. */
 .odd-scope {
   --odd-white: #ffffff;
@@ -174,10 +347,216 @@
 .odd-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){.odd-root *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.odd-chart{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.odd-chart svg{width:130px;height:130px;max-width:100%;flex:none;min-width:90px}.odd-chart table{font-size:12px;border-spacing:5px}.odd-chart th{text-align:start;font-weight:500}
+.odd-shortcut{display:inline-flex;gap:4px}.odd-shortcut kbd{font:inherit;font-size:12px;border:1px solid var(--odd-border-strong);border-bottom-width:2px;border-radius:4px;background:var(--odd-surface);padding:4px 7px}.odd-shortcut--small kbd{font-size:10px;padding:2px 4px}
 .odd-root[data-odd-component=dual-range-slider] .odd-label:has(input[type=range]){flex-direction:row;align-items:center;gap:8px}.odd-root[data-odd-component=dual-range-slider] .odd-label:has(input[type=range])>span{width:72px;flex:none;font-size:11px}.odd-status:empty{display:none}.odd-image img{max-height:calc(100vh - 64px)}.odd-pop{max-height:min(200px,calc(100vh - 120px))}
 @media(max-height:250px){.odd-root{font-size:12px}.odd-root .odd-v{gap:4px}.odd-root .odd-choice{min-height:28px}.odd-root .odd-control{min-height:30px;padding:4px 7px}.odd-root .odd-input{min-height:30px;padding:5px 8px}.odd-root .odd-calendar{font-size:10px}.odd-root .odd-calendar .odd-day{min-height:18px;padding:0}.odd-root .odd-calendar th{padding:0}.odd-root .odd-calendar .odd-status{font-size:10px}.odd-root textarea.odd-input{height:50px;min-height:50px}.odd-root .odd-prose{font-size:11px}.odd-root .odd-prose h2{font-size:16px}.odd-root .odd-muted{font-size:11px}}
 
 @media(max-height:300px){.odd-demo{padding:12px}.odd-root{font-size:13px}.odd-root .odd-v{gap:6px}.odd-root .odd-choice{min-height:32px}.odd-root .odd-control,.odd-root .odd-input{min-height:36px;padding:6px 9px}.odd-root input[type=range]{height:20px;min-height:20px;margin:0}.odd-root textarea{min-height:64px}.odd-root .odd-day{min-height:23px}.odd-root .odd-prose{font-size:12px}.odd-root .odd-chart svg{width:100px;height:100px}.odd-root legend{margin-bottom:4px}}
 
 @media(max-height:250px){.odd-root .odd-v{gap:4px}.odd-root .odd-choice{min-height:28px}.odd-root .odd-control{min-height:30px;padding:4px 7px}.odd-root .odd-input{min-height:30px;padding:5px 8px}.odd-root .odd-calendar .odd-day{min-height:18px;padding:0}.odd-root textarea.odd-input{height:50px;min-height:50px}.odd-root .odd-prose{font-size:11px}}
+
+/* ==========================================================================
+   ONE DOLLAR DEV — DESIGN SYSTEM v2.0 (Standalone Component Cohesion Layer)
+   Override --odd-brand, --odd-radius-md, or --odd-surface to re-theme cleanly.
+   ========================================================================== */
+:root {
+  --odd-font-sans: "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --odd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --odd-brand: #086eea;
+  --odd-brand-hover: #065bc4;
+  --odd-brand-soft: #eef5ff;
+  --odd-brand-ring: rgba(8, 110, 234, 0.22);
+  --odd-surface: #ffffff;
+  --odd-surface-subtle: #f8fafc;
+  --odd-surface-muted: #f1f5f9;
+  --odd-border: #e2e8f0;
+  --odd-border-strong: #cbd5e1;
+  --odd-line: #e2e8f0;
+  --odd-ink: #0b1220;
+  --odd-muted: #64748b;
+  --odd-radius-xs: 6px;
+  --odd-radius-sm: 8px;
+  --odd-radius-md: 12px;
+  --odd-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.05);
+  --odd-shadow-sm: 0 4px 12px -4px rgba(11, 18, 32, 0.07), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --odd-shadow-md: 0 12px 28px -10px rgba(11, 18, 32, 0.12), 0 2px 6px rgba(11, 18, 32, 0.04);
+}
+
+[data-odd-theme="dark"] {
+  --odd-brand: #2684ff;
+  --odd-brand-hover: #4c9aff;
+  --odd-brand-soft: rgba(38, 132, 255, 0.15);
+  --odd-brand-ring: rgba(38, 132, 255, 0.32);
+  --odd-surface: #131922;
+  --odd-surface-subtle: #0f141c;
+  --odd-surface-muted: #1b2330;
+  --odd-border: #232b36;
+  --odd-border-strong: #334155;
+  --odd-line: #232b36;
+  --odd-ink: #f1f5f9;
+  --odd-muted: #8b949e;
+}
+
+body {
+  font-family: var(--odd-font-sans);
+  color: var(--odd-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:is(.demo, .odd-component, .oddPanel, .oddCard, .oddPaidPanel, .oddMobilePanel) {
+  background-color: var(--odd-surface);
+  border-color: var(--odd-border);
+  border-radius: var(--odd-radius-md);
+  box-shadow: var(--odd-shadow-sm);
+  color: var(--odd-ink);
+}
+
+:is(.demo, .odd-component, .oddPanel) :is(h1, h2, h3) {
+  color: var(--odd-ink);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+:is(.demo, .odd-component, .oddPanel) .muted {
+  color: var(--odd-muted);
+}
+
+:is(.demo, .odd-component, .oddPanel) .card {
+  border-color: var(--odd-border);
+  border-radius: var(--odd-radius-sm);
+}
+
+:is(.demo, .odd-component, .oddPanel) :is(.btn, .oddButton) {
+  border-radius: var(--odd-radius-sm);
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.demo .btn:not(.secondary) {
+  background-color: var(--odd-brand);
+  border-color: var(--odd-brand);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(8, 110, 234, 0.22);
+}
+
+.demo .btn:not(.secondary):hover:not(:disabled) {
+  background-color: var(--odd-brand-hover);
+  border-color: var(--odd-brand-hover);
+}
+
+.demo .btn.secondary {
+  background-color: var(--odd-surface);
+  border-color: var(--odd-border-strong);
+  color: var(--odd-ink);
+}
+
+.demo .btn.secondary:hover:not(:disabled) {
+  background-color: var(--odd-surface-subtle);
+}
+
+:is(.demo, .odd-component, .oddPanel) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+:is(.demo, .odd-component, .oddPanel) select,
+:is(.demo, .odd-component, .oddPanel) textarea {
+  border-color: var(--odd-border-strong);
+  border-radius: var(--odd-radius-sm);
+  background-color: var(--odd-surface);
+  color: var(--odd-ink);
+  box-shadow: var(--odd-shadow-xs);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+:is(.demo, .odd-component, .oddPanel) :is(input, select, textarea, button, a):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--odd-brand-ring);
+}
+
+/* ODD_CURATED_THEME_START */
+/* === One Dollar Dev Curated Theme: neo-brutalist === */
+/* Shared themed stage centering & clean transitions */
+html {
+  min-height: 100%;
+}
+html body {
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 180ms ease;
+}
+html main {
+  margin: 0 auto !important;
+  max-width: 100%;
+}
+
+html {
+  --odd-bg: #fef08a;
+  --odd-surface: #ffffff;
+  --odd-ink: #0f172a;
+  --odd-muted: #334155;
+  --odd-border: #0f172a;
+  --odd-accent: #fb7185;
+}
+html body {
+  background-color: #fef08a !important;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.08) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  color: #0f172a !important;
+}
+html .oddPanel,
+html .oddPaidPanel,
+html .panel,
+html .demo {
+  background: #ffffff !important;
+  border: 3px solid #0f172a !important;
+  border-radius: 10px !important;
+  box-shadow: 7px 7px 0 #0f172a !important;
+}
+html input:not([type="checkbox"]):not([type="radio"]),
+html select,
+html textarea,
+html .oddInput {
+  background: #f8fafc !important;
+  border: 2.5px solid #0f172a !important;
+  border-radius: 6px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+}
+html #code {
+  background: #ffffff !important;
+  border: 2.5px solid #0f172a !important;
+  border-radius: 8px !important;
+  box-shadow: 4px 4px 0 #0f172a !important;
+}
+html .oddActionFooter,
+html .oddDevFooter {
+  border-top: 2.5px solid #0f172a !important;
+}
+html button,
+html .oddButton {
+  border: 2.5px solid #0f172a !important;
+  border-radius: 7px !important;
+  box-shadow: 3px 3px 0 #0f172a !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  font-size: 0.8rem !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+html .oddPrimary {
+  background: #fb7185 !important;
+  color: #0f172a !important;
+}
+html .oddDownload {
+  background: #4ade80 !important;
+  color: #0f172a !important;
+}
+/* ODD_CURATED_THEME_END */

@@ -1,1 +1,116 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tooltip · ODD Core</title><link rel="stylesheet" href="../../odd-core.css"></head><body class="oddScope"><main class="oddDemo"><div class="oddStack" data-odd-component="tooltip" data-odd-version="1.0.0"><span class="oddTooltip"><button type="button" class="oddButton oddSecondary oddButtonIcon" data-odd-action="tooltip" aria-label="Component information"><svg class="oddIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v6m0-10v1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="oddTooltipBubble" role="tooltip" hidden>Reusable Core component</span></span></div></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tooltip · One Dollar Dev</title>
+
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="oddScope">
+    <main class="oddDemo" aria-label="Tooltip preview">
+
+        <span class="oddTooltip" data-odd-component="tooltip" data-odd-version="1.0.2">
+
+            <button
+    type="button"
+    class="oddButton oddSecondary oddButtonIcon"
+    data-odd-action="tooltip"
+    aria-label="Component information"
+>
+                <svg class="oddIcon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 11v6m0-10v1M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </button>
+
+            <span class="oddTooltipBubble" role="tooltip" hidden>A little context goes a long way.</span>
+        </span>
+
+    </main>
+
+    <script>
+        /* ODD Core Tooltip — no runtime dependencies. */
+        (() => {
+            const mounted = new WeakMap();
+
+            function init(root) {
+                if (mounted.has(root)) return mounted.get(root);
+                const trigger = root.querySelector('[data-odd-action="tooltip"]');
+                const tip = root.querySelector('[role="tooltip"]');
+                if (!trigger || !tip) return;
+
+                const controller = new AbortController();
+                const options = { signal: controller.signal };
+                const instance = globalThis.crypto?.randomUUID?.()
+                    || Date.now().toString(36) + Math.random().toString(36).slice(2);
+                const previousDescription = trigger.getAttribute('aria-describedby');
+                if (!tip.id) tip.id = 'oddTooltip-' + instance;
+                trigger.setAttribute('aria-describedby',
+                    [previousDescription, tip.id].filter(Boolean).join(' '));
+
+                let suppressed = false;
+                const show = () => { if (!suppressed) tip.hidden = false; };
+                const hide = () => { tip.hidden = true; };
+
+                root.addEventListener('mouseenter', show, options);
+                root.addEventListener('mouseleave', () => {
+                    if (document.activeElement !== trigger) hide();
+                    if (document.activeElement !== trigger) suppressed = false;
+                }, options);
+                trigger.addEventListener('focus', () => {
+                    suppressed = false;
+                    show();
+                }, options);
+                trigger.addEventListener('blur', () => {
+                    suppressed = false;
+                    if (!root.matches(':hover')) hide();
+                }, options);
+                // Click also opens the tooltip on touch devices.
+                trigger.addEventListener('click', () => {
+                    suppressed = false;
+                    show();
+                }, options);
+                root.addEventListener('keydown', event => {
+                    if (event.key === 'Escape') {
+                        hide();
+                        suppressed = true;
+                        event.preventDefault();
+                    }
+                }, options);
+                document.addEventListener('pointerdown', event => {
+                    if (!root.contains(event.target)) {
+                        hide();
+                        suppressed = false;
+                    }
+                }, options);
+
+                const api = {
+                    destroy() {
+                        controller.abort();
+                        hide();
+                        if (previousDescription === null) trigger.removeAttribute('aria-describedby');
+                        else trigger.setAttribute('aria-describedby', previousDescription);
+                        mounted.delete(root);
+                    }
+                };
+                mounted.set(root, api);
+                root.dispatchEvent(new CustomEvent('odd:ready', {
+                    bubbles: true,
+                    detail: { component: 'tooltip', version: '1.0.2', contractVersion: '1.0.0', instanceId: instance }
+                }));
+                return api;
+            }
+
+            window.ODDCore = window.ODDCore || {};
+            window.ODDCore.tooltip = { init };
+            document.querySelectorAll('[data-odd-component="tooltip"]').forEach(init);
+        })();
+    </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 # Surface Panel with Elevation · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a div/section surface primitive with flat, outlined and low-elevation modifiers using shared border/background/shadow tokens. Keep content semantics host-selected; do not impose article/card headers or actions. Provide tokenized padding and nested surface examples without excessive shadow stacking. Show two compact panels in the preview. Test light/dark scope overrides, text contrast and focus outlines inside surfaces. This is a container foundation, distinct from Card.

@@ -1,7 +1,7 @@
 # Form Field with Helper and Error Text · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a reusable wrapper around a native input with a visible label, optional required indicator, helper text and dedicated error text. Generate unique relationship IDs, use aria-describedby for helper/error association and aria-invalid only on failed validation. Include empty, valid and invalid demo states driven by blur/submit. Keep placeholders supplementary. Expose a scoped error setter; distinguish this wrapper from the invisible Field system.

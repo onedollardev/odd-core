@@ -1,7 +1,7 @@
 # Prose Typography Block · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build an odd-prose wrapper styling semantic headings, paragraphs, lists, links, blockquote and inline code through ODD font/size/line-height tokens. Preserve heading hierarchy selected by the host and use a readable maximum measure with responsive sizing. Provide spacing between content blocks without altering global elements. Use a compact title, paragraph and short list sample, not a font catalog. Verify zoom, long words, RTL and token overrides.

@@ -1,1 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Floating Action Button · ODD Core</title><link rel="stylesheet" href="../../odd-core.css"></head><body class="oddScope"><main class="oddDemo"><div class="oddButtons oddStack oddPanel oddFabPreview" data-odd-component="floating-action-button" data-odd-version="1.0.0"><div class="oddFabStage"><div class="oddFabLines" aria-hidden="true"><div class="oddFabLine"></div><div class="oddFabLine"></div></div><div class="oddFabStack"><div class="oddFabPanel" data-odd-part="panel" hidden><button type="button" class="oddButton oddSecondary" data-odd-action="choose" data-odd-value="new-note">New note</button><button type="button" class="oddButton oddSecondary" data-odd-action="choose" data-odd-value="new-folder">New folder</button></div><button type="button" class="oddButton oddFab" data-odd-action="disclose" aria-expanded="false" aria-label="Quick actions"><svg class="oddIcon oddFabPlus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Floating Action Button · One Dollar Dev</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="oddScope">
+    <main class="oddDemo" aria-label="Floating Action Button preview">
+        <div class="oddButtons oddStack oddPanel oddFabPreview" data-odd-component="floating-action-button" data-odd-version="1.0.1"><div class="oddFabStage"><div class="oddFabLines" aria-hidden="true"><div class="oddFabLine"></div><div class="oddFabLine"></div></div><div class="oddFabStack"><div class="oddFabPanel" data-odd-part="panel" hidden><button type="button" class="oddButton oddSecondary" data-odd-action="choose" data-odd-value="new-note">New note</button><button type="button" class="oddButton oddSecondary" data-odd-action="choose" data-odd-value="new-folder">New folder</button></div><button type="button" class="oddButton oddFab" data-odd-action="disclose" aria-expanded="false" aria-label="Quick actions"><svg class="oddIcon oddFabPlus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+    </main>
+    <script>
+/* ODD Core floating-action-button 1.0.0 — no runtime dependencies. */
+(() => {
+ const mounted=new WeakMap();
+ function init(root) {
+  if(mounted.has(root))return mounted.get(root);
+  const controller=new AbortController(),options={signal:controller.signal};
+  const instance=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  const own=(e,selector)=>{const el=e.target.closest(selector);return el&&el.closest('[data-odd-component]')===root?el:null;};
+  function unique(el,part){if(!el.id){do{el.id='odd-floating-action-button-'+instance+'-'+part+'-'+Math.random().toString(36).slice(2,7);}while(document.getElementById(el.id)!==el);}return el.id;}
+  const relate=(trigger,target,attribute)=>trigger.setAttribute(attribute,unique(target,'panel'));
+  const emit=value=>root.dispatchEvent(new CustomEvent('odd:change',{bubbles:true,detail:{component:'floating-action-button',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance,value,source:'user'}}));
+  const trigger=root.querySelector('[data-odd-action="disclose"]'), panel=root.querySelector('[data-odd-part="panel"]');relate(trigger,panel,'aria-controls');panel.hidden=trigger.getAttribute('aria-expanded')!=='true';
+function close(){trigger.setAttribute('aria-expanded','false');panel.hidden=true;emit({expanded:false});}
+trigger.addEventListener('click',()=>{const expanded=trigger.getAttribute('aria-expanded')!=='true';trigger.setAttribute('aria-expanded',String(expanded));panel.hidden=!expanded;emit({expanded});},options);
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();trigger.focus();e.preventDefault();}},options);
+panel.addEventListener('click',e=>{const action=e.target.closest('[data-odd-action="choose"]');if(action){close();trigger.focus();emit({action:action.dataset.oddValue});}},options);
+  const api={destroy(){controller.abort();mounted.delete(root);}};
+  mounted.set(root,api);
+  root.dispatchEvent(new CustomEvent('odd:ready',{bubbles:true,detail:{component:'floating-action-button',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance}}));
+  return api;
+ }
+ window.ODDCore=window.ODDCore||{};
+ window.ODDCore['floating-action-button']={init};
+ document.querySelectorAll('[data-odd-component="floating-action-button"]').forEach(init);
+})();
+
+    </script>
+</body>
+</html>

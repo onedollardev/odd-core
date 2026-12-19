@@ -1,0 +1,207 @@
+/* Standalone base styles for dismissible-filter-chips */
+html { box-sizing: border-box; }
+* { box-sizing: inherit; }
+*::before { box-sizing: inherit; }
+*::after { box-sizing: inherit; }
+body { margin: 0; }
+.oddScope { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1rem; font-weight: 400; font-style: normal; line-height: 1.5; font-optical-sizing: auto; text-rendering: optimizeLegibility; -moz-osx-font-smoothing: grayscale; -webkit-font-smoothing: antialiased; color: #111122; background-color: transparent; }
+.oddDemo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 100vh; min-height: 100svh;margin: 0 auto; padding: 1rem; background-color: transparent; }
+.oddRow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; min-width: 0; }
+.oddStack { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.oddButton { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; max-width: 100%; padding: 0.45rem 1rem; font-family: inherit; font-size: 0.875rem; font-weight: 500; font-style: normal; line-height: 1.5; letter-spacing: 0.015rem; text-align: center; text-decoration: none; color: #444444; background-color: #ffffff; border: 1px solid #e5e5ec; border-radius: 3px; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.oddButton.oddSecondary {
+    color: #006bd6;
+    background-color: #fbfdff;
+    border-color: #bfdcfb;
+    text-shadow: 0 1px 1px rgba(8, 110, 234, 0.2);
+    box-shadow: 0 1px 0 #ffffff inset, 0 -1px 0 1px #d6e8fd inset, 0 2px 4px rgba(8, 110, 234, 0.12);
+}
+.oddButton.oddSecondary:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: #086eea;
+    border-color: #006bd6;
+    text-shadow: 0 1px 1px hsla(200, 10%, 4%, 0.3);
+    box-shadow: hsla(210, 100%, 60%, 0.5) 0 1px 0 inset, hsla(210, 100%, 30%, 0.4) 0 -1px 0 1px inset, hsla(200, 10%, 4%, 0.1) 0 2px 4px 0;
+}
+.oddButton.oddSecondary:active:not(:disabled) {
+    background-color: #0a5fcc;
+    border-color: #0a4fa8;
+}
+.oddButton.oddSecondary i svg {
+    fill: currentColor;
+}
+.oddButton:focus-visible {
+    outline: 2px solid #086eea;
+    outline-offset: 3px;
+}
+.oddButton:disabled {
+    color: #777777;
+    background-color: #f9f9f9;
+    border: 1px solid #cccccc;
+    text-shadow: none;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+.oddButton i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+.oddButton { transition: none; }
+}
+.oddForm { width: 100%; max-width: 24rem; min-width: 0; font-size: 0.875rem; line-height: 1.5; }
+.oddForm fieldset { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.oddForm legend { margin-bottom: 0.75rem; padding: 0; font-weight: 600; }
+.oddForm input { font: inherit; }
+.oddForm select { font: inherit; }
+.oddForm textarea { font: inherit; }
+.oddForm input[type="checkbox"] { accent-color: #086eea; }
+.oddForm input[type="radio"] { accent-color: #086eea; }
+.oddForm input[type="range"] { width: 100%; min-width: 0; height: 2rem; margin: 0; accent-color: #086eea; }
+.oddForm output { font-size: 0.8125rem; color: #646473; }
+.oddForm [hidden] { display: none !important; }
+.oddForm :focus-visible { outline: 2px solid #086eea; outline-offset: 3px; }
+.oddForm .oddButton { align-self: flex-start; }
+.oddStatus { margin: 0; min-height: 1.5em; font-size: 0.8125rem; color: #646473; overflow-wrap: anywhere; }
+.oddStatus:empty { display: none; }
+.oddChipList { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.oddChipList li { display: flex; align-items: center; padding-inline-start: 0.625rem; border: 1px solid #e5e5ec; border-radius: 4px; background: #ffffff; }
+.oddChipList .oddButton { width: 2rem; min-height: 2rem; padding: 0; border: 0; box-shadow: none; background: transparent; }
+.oddChipList .oddButton:hover { color: #086eea; background: #eef5ff; }
+:root {--odd-font-body:"Inter",system-ui,sans-serif;--odd-font-ui:"Source Sans 3",system-ui,sans-serif;--odd-ink:#111122;--odd-muted:#596273;--odd-line:#e5e5ec;--odd-surface:#fff;--odd-primary:#086eea;--odd-primary-hover:#0759bd;--odd-primary-soft:#edf4ff;--odd-danger:#b42318;--odd-danger-hover:#912018;--odd-danger-soft:#fff1f0;--odd-danger-line:#f4b4ae;--odd-success:#167447;--odd-success-soft:#edf8f1;--odd-radius:4px}
+:root {
+  /* Typography */
+  --odd-font-sans: "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --odd-font-ui: "Inter", "Source Sans 3", system-ui, sans-serif;
+  --odd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Brand Accent (Override these 3 tokens to re-theme the entire family) */
+  --odd-brand: #086eea;
+  --odd-brand-hover: #065bc4;
+  --odd-brand-active: #054ea8;
+  --odd-brand-soft: #eef5ff;
+  --odd-brand-border: #bfd8fb;
+  --odd-brand-ring: rgba(8, 110, 234, 0.22);
+
+  /* Architectural Neutrals */
+  --odd-surface: #ffffff;
+  --odd-surface-subtle: #f8fafc;
+  --odd-surface-muted: #f1f5f9;
+  --odd-border: #e2e8f0;
+  --odd-border-strong: #cbd5e1;
+  --odd-border-subtle: #eef2f7;
+  --odd-line: #e2e8f0;
+
+  /* Ink */
+  --odd-ink: #0b1220;
+  --odd-ink-secondary: #334155;
+  --odd-muted: #64748b;
+  --odd-faint: #94a3b8;
+
+  /* Semantic Status */
+  --odd-success: #15803d;
+  --odd-success-hover: #166534;
+  --odd-success-bg: #ecfdf5;
+  --odd-success-border: #bbf7d0;
+  --odd-warning: #b45309;
+  --odd-warning-bg: #fffbeb;
+  --odd-warning-border: #fde68a;
+  --odd-danger: #dc2626;
+  --odd-danger-bg: #fef2f2;
+  --odd-danger-border: #fecaca;
+
+  /* Unified Component Geometry */
+  --odd-radius-xs: 6px;
+  --odd-radius-sm: 8px;
+  --odd-radius-md: 12px;
+  --odd-radius-lg: 16px;
+  --odd-radius-pill: 999px;
+
+  /* Modern Layered Elevation */
+  --odd-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.05);
+  --odd-shadow-sm: 0 4px 12px -4px rgba(11, 18, 32, 0.07), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --odd-shadow-md: 0 12px 28px -10px rgba(11, 18, 32, 0.12), 0 2px 6px rgba(11, 18, 32, 0.04);
+  --odd-shadow-lg: 0 20px 44px -14px rgba(11, 18, 32, 0.18);
+
+  /* Motion */
+  --odd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --odd-fast: 150ms;
+}
+.oddScope {
+  font-family: var(--odd-font-sans);
+  color: var(--odd-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.oddScope :is(h1, h2, h3, h4) {
+  color: var(--odd-ink);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.oddScope .oddStatus {
+  color: var(--odd-muted);
+}
+.oddButton {
+  border-radius: var(--odd-radius-sm);
+  font-family: var(--odd-font-ui);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--odd-ink);
+  background-color: var(--odd-surface);
+  border: 1px solid var(--odd-border-strong);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+  transition: background-color var(--odd-fast) var(--odd-ease),
+              border-color var(--odd-fast) var(--odd-ease),
+              color var(--odd-fast) var(--odd-ease),
+              box-shadow var(--odd-fast) var(--odd-ease),
+              transform var(--odd-fast) var(--odd-ease);
+}
+.oddButton:hover:not(:disabled) {
+  background-color: var(--odd-surface-subtle);
+  border-color: var(--odd-faint);
+}
+.oddButton.oddSecondary {
+  color: var(--odd-ink);
+  background-color: var(--odd-surface);
+  border-color: var(--odd-border-strong);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+}
+.oddButton.oddSecondary:hover:not(:disabled) {
+  color: var(--odd-ink);
+  background-color: var(--odd-surface-subtle);
+  border-color: var(--odd-faint);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+}
+.oddButton.oddSecondary:active:not(:disabled) {
+  background-color: var(--odd-surface-muted);
+  border-color: var(--odd-faint);
+}
+.oddButton:disabled {
+  color: var(--odd-faint);
+  background-color: var(--odd-surface-muted);
+  border-color: var(--odd-border);
+  box-shadow: none;
+}
+.oddButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--odd-brand-ring);
+}
+.oddForm legend {
+  color: var(--odd-ink);
+  font-weight: 600;
+}
+.oddChipList li {
+  border-color: var(--odd-border);
+  border-radius: var(--odd-radius-sm);
+  background: var(--odd-surface-subtle);
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+.oddButton {
+    transition: none;
+  }
+}

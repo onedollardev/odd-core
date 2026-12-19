@@ -1,7 +1,7 @@
 # Radio Choice Cards · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a fieldset of two or three labeled radio cards with title and optional supporting line. Preserve native inputs, one shared group name and standard arrow/Space behavior. Derive border/check indicator from checked state, not a detached class, and show disabled/focus states. Use unique group names when copying instances. Avoid nested interactive content inside labels. This is a card treatment of Radio Group.

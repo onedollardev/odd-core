@@ -1,7 +1,7 @@
 # Segmented Radio Control · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a labeled fieldset of native radio options in a segmented enclosure. Select exactly one value and preserve names/form submission, native arrow navigation, Space and reset behavior. Use checked-based indicator styling, distinct focus-visible treatment and disabled options. Keep labels readable without clipping at narrow widths. This is a form-value variation of Button Group, not a tab panel controller.

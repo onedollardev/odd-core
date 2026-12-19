@@ -1,7 +1,7 @@
 # Breadcrumb Navigation · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build nav labeled Breadcrumb containing an ordered list of real ancestor anchors and a nonlinked current page marked aria-current=page. Hide separator artwork from assistive technology. Permit wrapping at narrow widths; provide an optional scrollable treatment for long trails without hiding the current location. Include a three-level local demo with meaningful targets. Never replace anchors with click-only spans.

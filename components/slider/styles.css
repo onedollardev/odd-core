@@ -1,0 +1,192 @@
+/* Standalone base styles for slider */
+html { box-sizing: border-box; }
+* { box-sizing: inherit; }
+*::before { box-sizing: inherit; }
+*::after { box-sizing: inherit; }
+body { margin: 0; }
+.oddScope { font-family: "Source Sans 3", system-ui, sans-serif; font-size: 1rem; font-weight: 400; font-style: normal; line-height: 1.5; font-optical-sizing: auto; text-rendering: optimizeLegibility; -moz-osx-font-smoothing: grayscale; -webkit-font-smoothing: antialiased; color: #111122; background-color: transparent; }
+.oddDemo { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 100vh; min-height: 100svh;margin: 0 auto; padding: 1rem; background-color: transparent; }
+.oddPanel { min-width: 0; max-width: 100%; padding: 1rem; background-color: #ffffff; border: 1px solid #e5e5ec; border-radius: 4px; box-shadow: 0 0 8px rgb(52 54 78 / 10%); }
+.oddStack { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.oddForm { width: 100%; max-width: 24rem; min-width: 0; font-size: 0.875rem; line-height: 1.5; }
+.oddForm fieldset { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.oddForm legend { margin-bottom: 0.75rem; padding: 0; font-weight: 600; }
+.oddForm input { font: inherit; }
+.oddForm select { font: inherit; }
+.oddForm textarea { font: inherit; }
+.oddForm input[type="checkbox"] { accent-color: #086eea; }
+.oddForm input[type="radio"] { accent-color: #086eea; }
+.oddForm input[type="range"] { width: 100%; min-width: 0; height: 2rem; margin: 0; accent-color: #086eea; }
+.oddForm output { font-size: 0.8125rem; color: #646473; }
+.oddForm [hidden] { display: none !important; }
+.oddForm :focus-visible { outline: 2px solid #086eea; outline-offset: 3px; }
+.oddField { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.oddLabel { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; font-weight: 500; }
+.oddSlider { width: 100%; min-height: 2rem; margin: 0; accent-color: #086eea; }
+:root {--odd-font-body:"Inter",system-ui,sans-serif;--odd-font-ui:"Source Sans 3",system-ui,sans-serif;--odd-ink:#111122;--odd-muted:#596273;--odd-line:#e5e5ec;--odd-surface:#fff;--odd-primary:#086eea;--odd-primary-hover:#0759bd;--odd-primary-soft:#edf4ff;--odd-danger:#b42318;--odd-danger-hover:#912018;--odd-danger-soft:#fff1f0;--odd-danger-line:#f4b4ae;--odd-success:#167447;--odd-success-soft:#edf8f1;--odd-radius:4px}
+:root {
+  /* Typography */
+  --odd-font-sans: "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --odd-font-ui: "Inter", "Source Sans 3", system-ui, sans-serif;
+  --odd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Brand Accent (Override these 3 tokens to re-theme the entire family) */
+  --odd-brand: #086eea;
+  --odd-brand-hover: #065bc4;
+  --odd-brand-active: #054ea8;
+  --odd-brand-soft: #eef5ff;
+  --odd-brand-border: #bfd8fb;
+  --odd-brand-ring: rgba(8, 110, 234, 0.22);
+
+  /* Architectural Neutrals */
+  --odd-surface: #ffffff;
+  --odd-surface-subtle: #f8fafc;
+  --odd-surface-muted: #f1f5f9;
+  --odd-border: #e2e8f0;
+  --odd-border-strong: #cbd5e1;
+  --odd-border-subtle: #eef2f7;
+  --odd-line: #e2e8f0;
+
+  /* Ink */
+  --odd-ink: #0b1220;
+  --odd-ink-secondary: #334155;
+  --odd-muted: #64748b;
+  --odd-faint: #94a3b8;
+
+  /* Semantic Status */
+  --odd-success: #15803d;
+  --odd-success-hover: #166534;
+  --odd-success-bg: #ecfdf5;
+  --odd-success-border: #bbf7d0;
+  --odd-warning: #b45309;
+  --odd-warning-bg: #fffbeb;
+  --odd-warning-border: #fde68a;
+  --odd-danger: #dc2626;
+  --odd-danger-bg: #fef2f2;
+  --odd-danger-border: #fecaca;
+
+  /* Unified Component Geometry */
+  --odd-radius-xs: 6px;
+  --odd-radius-sm: 8px;
+  --odd-radius-md: 12px;
+  --odd-radius-lg: 16px;
+  --odd-radius-pill: 999px;
+
+  /* Modern Layered Elevation */
+  --odd-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.05);
+  --odd-shadow-sm: 0 4px 12px -4px rgba(11, 18, 32, 0.07), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --odd-shadow-md: 0 12px 28px -10px rgba(11, 18, 32, 0.12), 0 2px 6px rgba(11, 18, 32, 0.04);
+  --odd-shadow-lg: 0 20px 44px -14px rgba(11, 18, 32, 0.18);
+
+  /* Motion */
+  --odd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --odd-fast: 150ms;
+}
+.oddScope {
+  font-family: var(--odd-font-sans);
+  color: var(--odd-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.oddScope :is(h1, h2, h3, h4) {
+  color: var(--odd-ink);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.oddPanel {
+  background-color: var(--odd-surface);
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius-md);
+  box-shadow: var(--odd-shadow-sm);
+  color: var(--odd-ink);
+}
+.oddPanel {
+  padding: 1.25rem;
+}
+.oddForm .oddLabel,
+.oddForm legend {
+  color: var(--odd-ink);
+  font-weight: 600;
+}
+
+/* ODD_CURATED_THEME_START */
+/* === One Dollar Dev Curated Theme: retro-sunburst === */
+/* Shared themed stage centering & clean transitions */
+html {
+  min-height: 100%;
+}
+html body {
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 180ms ease;
+}
+html main {
+  margin: 0 auto !important;
+  max-width: 100%;
+}
+
+html {
+  --odd-bg: #fffbeb;
+  --odd-surface: #fffdf7;
+  --odd-ink: #292524;
+  --odd-muted: #78716c;
+  --odd-border: #d97706;
+  --odd-accent: #d97706;
+  --accent: #d97706;
+}
+html body {
+  background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 52%, #ffedd5 100%) !important;
+  color: #292524 !important;
+}
+html .oddPanel,
+html .oddPaidPanel,
+html .panel,
+html .surface,
+html .demo,
+html .card,
+html dialog {
+  background: #fffdf7 !important;
+  border: 2px solid #92400e !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 34px -14px rgba(146, 64, 14, 0.28) !important;
+  color: #292524 !important;
+}
+html h1,
+html h2,
+html h3 {
+  color: #78350f !important;
+  font-weight: 800 !important;
+}
+html input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+html select,
+html textarea {
+  background: #ffffff !important;
+  border: 1.5px solid #d97706 !important;
+  border-radius: 10px !important;
+  color: #292524 !important;
+}
+html th {
+  background: #fef3c7 !important;
+  color: #78350f !important;
+}
+html button,
+html .oddButton,
+html .btn {
+  background: #fef3c7 !important;
+  border: 1.5px solid #b45309 !important;
+  color: #78350f !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+html .oddPrimary,
+html .btn.primary,
+html button[type="submit"] {
+  background: #d97706 !important;
+  border-color: #b45309 !important;
+  color: #ffffff !important;
+}
+/* ODD_CURATED_THEME_END */

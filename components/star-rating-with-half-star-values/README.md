@@ -1,7 +1,7 @@
 # Star Rating with Half-Star Values · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a labeled native range input from 0 to 5 with step=0.5, synchronized with original decorative SVG stars. Fill each star by its own fractional value; support 0, 0.5, 4.5 and 5 correctly. Keep the numeric rating visible and use aria-valuetext such as 4.5 out of 5. Native keyboard and touch must work; emit odd:change and support readonly display. Avoid requiring hover.

@@ -1,7 +1,7 @@
 # Labeled Section Divider · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build flexible left/right decorative rules flanking a short visible label such as Or. Use borders for rules; keep the label ordinary text when decorative or a correctly ranked heading for real sections. Supply start-aligned and centered modifiers with token gaps. Allow wrapping without overlapping rules and keep semantic context documented. This adds a labeled treatment to the existing plain Divider.

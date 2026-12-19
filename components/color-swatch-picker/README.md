@@ -1,7 +1,7 @@
 # Color Swatch Picker · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a fieldset of native radio swatches backed by stable color values, including neutral options and ODD blue. Give every swatch a visible or screen-reader-readable name; identify selection with a check/border rather than color alone. Preserve native radio keyboard behavior, unique names and submitted values. Show the chosen hex value and emit odd:change. Use original palette data, not scraped brand assets.

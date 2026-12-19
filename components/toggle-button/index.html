@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toggle Button · ODD Core</title><link rel="stylesheet" href="../../odd-core.css"></head><body class="oddScope"><main class="oddDemo"><div class="oddButtons oddStack oddToggle" data-odd-component="toggle-button" data-odd-version="1.0.0"><div class="oddRow"><button type="button" class="oddButton oddSecondary" aria-pressed="false" data-odd-action="toggle" data-odd-value="save"><svg class="oddIcon oddIconFill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z" stroke-linecap="round" stroke-linejoin="round"/></svg>Save</button><button type="button" class="oddButton oddSecondary" aria-pressed="false" data-odd-action="toggle" data-odd-value="favorite"><svg class="oddIcon oddIconFill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 3.5 11.5C-2 6 6 0 12 7c6-7 14-1 8.5 4.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>Favorite</button></div></div></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Toggle Button · One Dollar Dev</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="oddScope">
+    <main class="oddDemo" aria-label="Toggle Button preview">
+        <div class="oddButtons oddStack oddToggle" data-odd-component="toggle-button" data-odd-version="1.0.1"><div class="oddRow"><button type="button" class="oddButton oddSecondary" aria-pressed="false" data-odd-action="toggle" data-odd-value="save"><svg class="oddIcon oddIconFill" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4Z" stroke-linecap="round" stroke-linejoin="round"/></svg>Save</button><button type="button" class="oddButton oddSecondary" aria-pressed="false" data-odd-action="toggle" data-odd-value="favorite"><svg class="oddIcon oddIconFill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 3.5 11.5C-2 6 6 0 12 7c6-7 14-1 8.5 4.5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>Favorite</button></div></div>
+    </main>
+    <script>
+/* ODD Core toggle-button 1.0.0 — no runtime dependencies. */
+(() => {
+ const mounted=new WeakMap();
+ function init(root) {
+  if(mounted.has(root))return mounted.get(root);
+  const controller=new AbortController(),options={signal:controller.signal};
+  const instance=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  const own=(e,selector)=>{const el=e.target.closest(selector);return el&&el.closest('[data-odd-component]')===root?el:null;};
+  function unique(el,part){if(!el.id){do{el.id='odd-toggle-button-'+instance+'-'+part+'-'+Math.random().toString(36).slice(2,7);}while(document.getElementById(el.id)!==el);}return el.id;}
+  const relate=(trigger,target,attribute)=>trigger.setAttribute(attribute,unique(target,'panel'));
+  const emit=value=>root.dispatchEvent(new CustomEvent('odd:change',{bubbles:true,detail:{component:'toggle-button',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance,value,source:'user'}}));
+  root.addEventListener('click', e=>{const button=own(e,'[data-odd-action="toggle"]');if(!button || button.disabled)return;const selected=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',String(selected));emit({name:button.dataset.oddValue,selected});},options);
+  const api={destroy(){controller.abort();mounted.delete(root);}};
+  mounted.set(root,api);
+  root.dispatchEvent(new CustomEvent('odd:ready',{bubbles:true,detail:{component:'toggle-button',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance}}));
+  return api;
+ }
+ window.ODDCore=window.ODDCore||{};
+ window.ODDCore['toggle-button']={init};
+ document.querySelectorAll('[data-odd-component="toggle-button"]').forEach(init);
+})();
+
+    </script>
+</body>
+</html>

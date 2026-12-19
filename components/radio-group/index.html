@@ -1,1 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radio Group · ODD Core</title><link rel="stylesheet" href="../../odd-core.css"></head><body class="oddScope"><main class="oddDemo"><div class="oddForm oddStack" data-odd-component="radio-group" data-odd-version="1.0.0"><fieldset class="oddRadioGroup oddChoices"><legend>Density</legend><label class="oddChoice"><input class="oddRadio" type="radio" name="density" value="comfortable" checked>Comfortable</label><label class="oddChoice"><input class="oddRadio" type="radio" name="density" value="compact">Compact</label><label class="oddChoice"><input class="oddRadio" type="radio" name="density" value="dense">Dense</label></fieldset></div></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Group · One Dollar Dev</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Preview composition; shared control appearance remains in styles.css. */
+.oddDemo > .oddForm { width: max-content; max-width: 24rem; }
+</style>
+</head>
+<body class="oddScope">
+<main class="oddDemo" aria-label="Radio group preview"><div class="oddForm oddStack" data-odd-component="radio-group" data-odd-version="1.0.1"><fieldset class="oddRadioGroup">
+<legend class="oddLabel">Density</legend>
+<label class="oddChoice"><input class="oddRadio" type="radio" name="density" value="comfortable" checked>Comfortable</label><label class="oddChoice"><input class="oddRadio" type="radio" name="density" value="compact">Compact</label><label class="oddChoice"><input class="oddRadio" type="radio" name="density" value="dense">Dense</label>
+</fieldset></div></main><script>/* ODD Core radio-group 1.0.0 — no runtime dependencies. */
+(() => {
+ const mounted=new WeakMap();
+ function init(root) {
+  if(mounted.has(root))return mounted.get(root);
+  const controller=new AbortController(),options={signal:controller.signal};
+  const instance=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  const own=(e,selector)=>{const el=e.target.closest(selector);return el&&el.closest('[data-odd-component]')===root?el:null;};
+  function unique(el,part){if(!el.id){do{el.id='oddRadioGroup'+instance+'-'+part+'-'+Math.random().toString(36).slice(2,7);}while(document.getElementById(el.id)!==el);}return el.id;}
+  const relate=(trigger,target,attribute)=>trigger.setAttribute(attribute,unique(target,'panel'));
+  const emit=value=>root.dispatchEvent(new CustomEvent('odd:change',{bubbles:true,detail:{component:'radio-group',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance,value,source:'user'}}));
+  const name='oddRadio'+instance;root.querySelectorAll('input[type="radio"]').forEach(el=>el.name=name);
+  const api={destroy(){controller.abort();mounted.delete(root);}};
+  mounted.set(root,api);
+  root.dispatchEvent(new CustomEvent('odd:ready',{bubbles:true,detail:{component:'radio-group',version:'1.0.0',contractVersion:'1.0.0',instanceId:instance}}));
+  return api;
+ }
+ window.ODDCore=window.ODDCore||{};
+ window.ODDCore['radio-group']={init};
+ document.querySelectorAll('[data-odd-component="radio-group"]').forEach(init);
+})();
+</script>
+</body>
+</html>

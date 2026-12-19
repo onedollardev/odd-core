@@ -1,7 +1,7 @@
 # Dismissible Filter Chips · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a wrapping list of applied-filter chips with text and separate named Remove buttons. Removing a chip updates the selected-values collection and emits odd:change. Move focus to the next removal control, previous one, or a supplied fallback when empty. Announce removal politely. Provide Clear all and demo restore controls. Keep filter application owned by the host and avoid nested buttons.

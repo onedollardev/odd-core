@@ -1,7 +1,7 @@
 # Accordion Group with Exclusive Expansion · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build three heading/button disclosures and their content panels. Maintain exactly one expanded section initially; selecting another closes its peers. Use aria-expanded, aria-controls and unique panel IDs; retain focus on the activated heading button. Emit odd:change with the open section value. Verify Enter/Space, long content and independent groups. This extends the existing single Accordion.

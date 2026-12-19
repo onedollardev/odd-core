@@ -1,7 +1,7 @@
 # Scrollable Panel with Styled Native Scrollbar · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a max-height overflow:auto panel using native scrollbars, progressively enhanced with scrollbar-color/width and optional WebKit rules. Use a labeled focusable region when keyboard scrolling otherwise cannot reach it. Provide long local content, visible focus and adequate thumb/track contrast. Keep scrollbar dimensions usable and preserve OS preferences, wheel, touch and keyboard scrolling. Do not implement a custom drag scrollbar or disable native scrolling.

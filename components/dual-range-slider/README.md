@@ -1,7 +1,7 @@
 # Dual Range Slider · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build two labeled native range inputs sharing a visual track, with separate Lower and Upper values. Prevent crossing by clamping to a configurable minimum gap and expose both values in outputs. Keep each thumb focusable and retain native keyboard controls, names and distinct accessible labels. Emit odd:change with min/max. Include numeric entry fallback when thumbs overlap. This extends the single Slider with interval selection.

@@ -1,7 +1,7 @@
 # Text Link with External Indicator · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build inline anchor variants for regular, muted and external destinations. Use real href values, visible underline/focus treatment and an original decorative external-link icon. New-tab links include an accessible opens-in-new-tab cue and rel=noopener when needed; default to same-tab navigation. Preserve browser context menu, modified clicks and visited behavior. Never make disabled-looking links still navigate; render plain text when unavailable.

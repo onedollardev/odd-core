@@ -1,7 +1,7 @@
 # Step Progress Indicator · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build an ordered list of three steps marked complete, current and upcoming with labels and non-color indicators. Set aria-current=step on the current item. Provide local Back/Next controls to change demo state, enforce first/last boundaries and emit odd:change with step index. Completed steps may be revisited only when configured; never imply form validation was passed. Show horizontal layout that wraps or becomes vertical at narrow widths.

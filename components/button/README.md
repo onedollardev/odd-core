@@ -1,7 +1,25 @@
-# Button — ODD Core
+# Button
 
-Primary, secondary and native disabled buttons using the shared Core stylesheet. Open index.html from this checkout; it references the authoritative ../../odd-core.css. No JavaScript or external service is required. Buttons retain native keyboard semantics and visible focus styles.
+Version 1.0.1 · One Dollar Dev
 
-Version 1.0.1 is a migration candidate that uses the current camelCase Core styling and MIT license requested in the migration brief. The historical 1.0.0 archive is retained unchanged in private migration evidence with its original license. It is not overwritten or reissued here.
+## Preview
+Open index.html in a browser. The demo's behavior is embedded in that file. All required styling is bundled locally or embedded in the document; no connection to onedollardev.com is needed to display it.
 
-MIT: see the repository LICENSE. The preview has been checked at 360px and 1280px in Chromium, including keyboard focus, disabled state, transparent background and horizontal overflow. Broader browser/accessibility checks remain separate from these smoke tests. No production release has been published.
+## Add to your project
+Use index.html as the working reference. Copy its component markup, required styles and initialization script together. If styles.css is included, load that local stylesheet before the component markup. Preserve data attributes, IDs and accessible names used by the script. When embedding multiple instances, adapt any document-wide selectors and IDs to avoid collisions. The standalone demo is not a server-side integration or an automatic multi-instance component framework.
+
+## Customization
+Edit the bundled or embedded CSS to adjust presentation. The primary action matches the blue styling shown in the reference preview. Retain keyboard focus styles and reduced-motion rules when present. Recheck the component after changing CSS or script behavior.
+
+## Included files
+- index.html
+- styles.css
+- LICENSE.txt
+- README.md
+- component.json
+
+## License
+The existing license is preserved byte-for-byte in LICENSE.txt. Follow its terms, including any attribution and redistribution restrictions.
+
+## Release note
+This version makes the standalone demo match the reviewed live preview styling. It is a new version; the prior 1.0.0 archive remains unchanged.

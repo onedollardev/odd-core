@@ -1,7 +1,7 @@
 # Stack Layout with Spacing Tokens · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Translate the Size reference into a stack primitive driven by --odd-* spacing and size tokens. Provide vertical, horizontal and wrapping modifiers with documented alignment and gap options, avoiding arbitrary margins on children. Use logical properties and min-width:0 for resilient content. Show a compact row and column of neutral blocks; blocks are illustrative, not controls. Verify nested stacks, long labels, RTL and narrow containers.

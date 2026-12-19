@@ -11,7 +11,7 @@
     "html",
     "css"
   ],
-  "shared_stylesheet": "../../odd-core.css",
+  "shared_stylesheet": "../../styles.css",
   "status": "migration-candidate",
   "previous_version": "1.0.0"
 }

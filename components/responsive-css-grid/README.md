@@ -1,7 +1,7 @@
 # Responsive CSS Grid · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a CSS Grid primitive with tokenized gaps, minmax(0,1fr) tracks and documented one/two/three-column modifiers. Provide an auto-fit variant for cards with a sensible minimum width and shrink safely below it. Preserve DOM reading order; do not reorder semantically with CSS. Show a compact six-cell sample, no decorative screen mockup. Verify long content, nested grids and container widths independent of viewport.

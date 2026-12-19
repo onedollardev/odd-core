@@ -12,7 +12,7 @@
     "css",
     "javascript"
   ],
-  "shared_stylesheet": "../../odd-core.css",
+  "shared_stylesheet": "../../styles.css",
   "status": "unreleased-candidate",
   "stripe": {
     "product_id": "prod_VbCFEf8IcCQWBU",

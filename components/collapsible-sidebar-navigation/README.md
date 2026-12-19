@@ -1,7 +1,7 @@
 # Collapsible Sidebar Navigation · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then styles.css, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then styles.css, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Build a nav containing real links, named icon/text labels and aria-current on the active destination. Support expanded and compact modes with a labeled toggle and synchronized aria-expanded; collapsed links retain accessible names. On narrow screens expose a local drawer/disclosure with Escape dismissal and focus restoration, without trapping focus unless modal. Keep the gallery demo within its host. Persist nothing by default.

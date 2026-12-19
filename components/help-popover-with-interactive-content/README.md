@@ -1,7 +1,7 @@
 # Help Popover with Interactive Content · ODD Core 1.0.0
 
 ## Start
-Open index.html locally. Copy the component markup into your page and load odd-core.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
+Open index.html locally. Copy the component markup into your page and load styles.css first, then script.js. The oddScope and oddDemo classes are preview layout only; keep a single oddScope wrapper around related ODD components when embedding.
 
 ## Behavior
 Use the Tooltip reference as a related interactive help variation rather than another tooltip. Build a named help trigger and nonmodal dialog-style panel with a heading, explanation and real local help link. Move focus into the panel on opening, close on Escape/outside activation, and restore trigger focus. Synchronize aria-expanded/controls and hidden. Do not use role=tooltip for interactive content or hide essential field labels here.
