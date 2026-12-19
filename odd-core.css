@@ -1,6 +1,6 @@
 /*
  * ONE DOLLAR DEV — CORE STYLES
- * Version: 1.1.0
+ * Version: 2.0.0
  *
  * TABLE OF CONTENTS
  * 01. Document Defaults
@@ -1062,3 +1062,559 @@ button#product-cart-card {
 .oddVerticalTabs [role="tab"][aria-selected="true"]{color:#086eea;background:#eef5ff;border-inline-start:2px solid #086eea}
 .oddTabPanel{padding:0.625rem;font-size:0.8125rem}
 @media(max-width:260px){.oddVerticalTabs{grid-template-columns:1fr}.oddTabPanel{min-height:3rem}}
+
+/* ==========================================================================
+   ONE DOLLAR DEV — DESIGN SYSTEM v2.0 COHESION LAYER
+   Unified Token Contract + Contemporary Component Primitives
+   Makes every ODD component feel like an element of one intentional family
+   (ready for UI Kits, combo-components, and instant 3-variable re-theming).
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --odd-font-sans: "Inter", "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --odd-font-ui: "Inter", "Source Sans 3", system-ui, sans-serif;
+  --odd-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Brand Accent (Override these 3 tokens to re-theme the entire family) */
+  --odd-brand: #086eea;
+  --odd-brand-hover: #065bc4;
+  --odd-brand-active: #054ea8;
+  --odd-brand-soft: #eef5ff;
+  --odd-brand-border: #bfd8fb;
+  --odd-brand-ring: rgba(8, 110, 234, 0.22);
+
+  /* Architectural Neutrals */
+  --odd-surface: #ffffff;
+  --odd-surface-subtle: #f8fafc;
+  --odd-surface-muted: #f1f5f9;
+  --odd-border: #e2e8f0;
+  --odd-border-strong: #cbd5e1;
+  --odd-border-subtle: #eef2f7;
+  --odd-line: #e2e8f0;
+
+  /* Ink */
+  --odd-ink: #0b1220;
+  --odd-ink-secondary: #334155;
+  --odd-muted: #64748b;
+  --odd-faint: #94a3b8;
+
+  /* Semantic Status */
+  --odd-success: #15803d;
+  --odd-success-hover: #166534;
+  --odd-success-bg: #ecfdf5;
+  --odd-success-border: #bbf7d0;
+  --odd-warning: #b45309;
+  --odd-warning-bg: #fffbeb;
+  --odd-warning-border: #fde68a;
+  --odd-danger: #dc2626;
+  --odd-danger-bg: #fef2f2;
+  --odd-danger-border: #fecaca;
+
+  /* Unified Component Geometry */
+  --odd-radius-xs: 6px;
+  --odd-radius-sm: 8px;
+  --odd-radius-md: 12px;
+  --odd-radius-lg: 16px;
+  --odd-radius-pill: 999px;
+
+  /* Modern Layered Elevation */
+  --odd-shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.05);
+  --odd-shadow-sm: 0 4px 12px -4px rgba(11, 18, 32, 0.07), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --odd-shadow-md: 0 12px 28px -10px rgba(11, 18, 32, 0.12), 0 2px 6px rgba(11, 18, 32, 0.04);
+  --odd-shadow-lg: 0 20px 44px -14px rgba(11, 18, 32, 0.18);
+
+  /* Motion */
+  --odd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --odd-fast: 150ms;
+}
+
+/* Opt-in Dark Theme Parity (Harmonized with odd-night & Storefront Night Mode) */
+[data-odd-theme="dark"] {
+  --odd-brand: #2684ff;
+  --odd-brand-hover: #4c9aff;
+  --odd-brand-active: #1a73e8;
+  --odd-brand-soft: rgba(38, 132, 255, 0.15);
+  --odd-brand-border: rgba(38, 132, 255, 0.35);
+  --odd-brand-ring: rgba(38, 132, 255, 0.32);
+
+  --odd-surface: #131922;
+  --odd-surface-subtle: #0f141c;
+  --odd-surface-muted: #1b2330;
+  --odd-border: #232b36;
+  --odd-border-strong: #334155;
+  --odd-border-subtle: #1b222c;
+  --odd-line: #232b36;
+
+  --odd-ink: #f1f5f9;
+  --odd-ink-secondary: #cbd5e1;
+  --odd-muted: #8b949e;
+  --odd-faint: #647082;
+
+  --odd-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --odd-shadow-sm: 0 6px 16px -6px rgba(0, 0, 0, 0.48);
+  --odd-shadow-md: 0 16px 32px -12px rgba(0, 0, 0, 0.62);
+  --odd-shadow-lg: 0 24px 48px -16px rgba(0, 0, 0, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   01. Scope & Typography Cohesion
+   -------------------------------------------------------------------------- */
+.oddScope {
+  font-family: var(--odd-font-sans);
+  color: var(--odd-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.oddScope :is(h1, h2, h3, h4) {
+  color: var(--odd-ink);
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+.oddScope .oddMuted,
+.oddScope .oddSupport,
+.oddScope .oddStatus,
+.oddScope .muted {
+  color: var(--odd-muted);
+}
+
+/* --------------------------------------------------------------------------
+   02. Unified Panels, Cards & Demo Surfaces (12px radius, crisp elevation)
+   -------------------------------------------------------------------------- */
+.oddPanel,
+.oddCard,
+.oddPaidPanel,
+.oddMobilePanel,
+.oddMediaPanel.odd-component,
+.oddMediaPanel > .surface,
+.oddScope main.demo,
+.oddScope .demo {
+  background-color: var(--odd-surface);
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius-md);
+  box-shadow: var(--odd-shadow-sm);
+  color: var(--odd-ink);
+}
+
+.oddPanel,
+.oddScope main.demo {
+  padding: 1.25rem;
+}
+
+.oddScope .demo .card {
+  border-color: var(--odd-border);
+  border-radius: var(--odd-radius-sm);
+  background: var(--odd-surface);
+}
+
+.oddScope .demo .chat,
+.oddScope .demo .soft {
+  background: var(--odd-surface-subtle);
+  border-color: var(--odd-border);
+  border-radius: var(--odd-radius-sm);
+}
+
+.oddCardHeader {
+  border-bottom-color: var(--odd-border-subtle);
+}
+
+.oddCardFooter {
+  border-top-color: var(--odd-border-subtle);
+}
+
+.oddCardTitle {
+  color: var(--odd-ink);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+/* --------------------------------------------------------------------------
+   03. Unified Buttons (Retiring 2011 Bevels, Text-Shadow & Boxy 3px Corners)
+   -------------------------------------------------------------------------- */
+.oddButton,
+.oddScope .demo .btn {
+  border-radius: var(--odd-radius-sm);
+  font-family: var(--odd-font-ui);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--odd-ink);
+  background-color: var(--odd-surface);
+  border: 1px solid var(--odd-border-strong);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+  transition: background-color var(--odd-fast) var(--odd-ease),
+              border-color var(--odd-fast) var(--odd-ease),
+              color var(--odd-fast) var(--odd-ease),
+              box-shadow var(--odd-fast) var(--odd-ease),
+              transform var(--odd-fast) var(--odd-ease);
+}
+
+.oddButton:hover:not(:disabled),
+.oddScope .demo .btn:hover:not(:disabled) {
+  background-color: var(--odd-surface-subtle);
+  border-color: var(--odd-faint);
+}
+
+/* Primary Button */
+.oddButton.oddPrimary,
+.oddScope .demo .btn:not(.secondary) {
+  color: #ffffff;
+  background-color: var(--odd-brand);
+  border-color: var(--odd-brand);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px rgba(8, 110, 234, 0.22);
+}
+
+.oddButton.oddPrimary:hover:not(:disabled),
+.oddScope .demo .btn:not(.secondary):hover:not(:disabled) {
+  color: #ffffff;
+  background-color: var(--odd-brand-hover);
+  border-color: var(--odd-brand-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 16px -6px rgba(8, 110, 234, 0.45);
+}
+
+.oddButton.oddPrimary:active:not(:disabled),
+.oddScope .demo .btn:not(.secondary):active:not(:disabled) {
+  background-color: var(--odd-brand-active);
+  border-color: var(--odd-brand-active);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.oddButton.oddPrimary svg path,
+.oddButton.oddDownload svg path {
+  filter: none;
+}
+
+/* Secondary Button (Modern crisp neutral surface — no 2011 glossy blue bevel) */
+.oddButton.oddSecondary,
+.oddScope .demo .btn.secondary {
+  color: var(--odd-ink);
+  background-color: var(--odd-surface);
+  border-color: var(--odd-border-strong);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+}
+
+.oddButton.oddSecondary:hover:not(:disabled),
+.oddScope .demo .btn.secondary:hover:not(:disabled) {
+  color: var(--odd-ink);
+  background-color: var(--odd-surface-subtle);
+  border-color: var(--odd-faint);
+  text-shadow: none;
+  box-shadow: var(--odd-shadow-xs);
+}
+
+.oddButton.oddSecondary:active:not(:disabled),
+.oddScope .demo .btn.secondary:active:not(:disabled) {
+  background-color: var(--odd-surface-muted);
+  border-color: var(--odd-faint);
+}
+
+/* Download Button (Clean modern emerald — retires 2012 lime bevel) */
+.oddButton.oddDownload {
+  color: #ffffff;
+  background-color: var(--odd-success);
+  border-color: var(--odd-success);
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 2px rgba(21, 128, 61, 0.22);
+}
+
+.oddButton.oddDownload:hover:not(:disabled) {
+  background-color: var(--odd-success-hover);
+  border-color: var(--odd-success-hover);
+  box-shadow: 0 6px 16px -6px rgba(21, 128, 61, 0.4);
+}
+
+.oddButton.oddDownload:active:not(:disabled) {
+  background-color: #14532d;
+  border-color: #14532d;
+}
+
+.oddButton:disabled {
+  color: var(--odd-faint);
+  background-color: var(--odd-surface-muted);
+  border-color: var(--odd-border);
+  box-shadow: none;
+}
+
+.oddButton:focus-visible,
+.oddScope .demo .btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--odd-brand-ring);
+}
+
+/* Button Groups & Split Controls */
+.oddButtonGroup .oddButton:first-child,
+.oddSplitGroup > .oddButton:first-child {
+  border-radius: var(--odd-radius-sm) 0 0 var(--odd-radius-sm);
+}
+
+.oddButtonGroup .oddButton:last-child,
+.oddSplitGroup > .oddButton:last-child {
+  border-radius: 0 var(--odd-radius-sm) var(--odd-radius-sm) 0;
+}
+
+.oddButtons .oddButton[aria-pressed="true"] {
+  color: var(--odd-brand);
+  background-color: var(--odd-brand-soft);
+  border-color: var(--odd-brand);
+  box-shadow: inset 0 0 0 1px var(--odd-brand);
+}
+
+.oddToolbar {
+  border-radius: 10px;
+  border-color: var(--odd-border);
+  background-color: var(--odd-surface);
+  box-shadow: var(--odd-shadow-sm);
+  padding: 0.375rem;
+}
+
+.oddSplitMenu,
+.oddFabPanel,
+.oddAvatarOverflow {
+  border-radius: var(--odd-radius-md);
+  border-color: var(--odd-border);
+  background-color: var(--odd-surface);
+  box-shadow: var(--odd-shadow-md);
+}
+
+.oddButton.oddFabExtended {
+  border-radius: var(--odd-radius-pill);
+}
+
+/* --------------------------------------------------------------------------
+   04. Unified Form Controls (Crisp 8px Inputs, Smooth Focus Rings, Toggles)
+   -------------------------------------------------------------------------- */
+.oddInput,
+.oddTextarea,
+.oddSelect,
+.oddScope .demo input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.oddScope .demo select,
+.oddScope .demo textarea {
+  border: 1px solid var(--odd-border-strong);
+  border-radius: var(--odd-radius-sm);
+  background-color: var(--odd-surface);
+  color: var(--odd-ink);
+  box-shadow: var(--odd-shadow-xs);
+  transition: border-color var(--odd-fast) var(--odd-ease), box-shadow var(--odd-fast) var(--odd-ease);
+}
+
+.oddInput:hover:not(:disabled),
+.oddTextarea:hover:not(:disabled),
+.oddSelect:hover:not(:disabled) {
+  border-color: var(--odd-faint);
+}
+
+.oddInput:focus,
+.oddTextarea:focus,
+.oddSelect:focus,
+.oddScope .demo input:focus-visible,
+.oddScope .demo select:focus-visible,
+.oddScope .demo textarea:focus-visible {
+  border-color: var(--odd-brand);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--odd-brand-ring);
+}
+
+.oddInput:disabled,
+.oddTextarea:disabled,
+.oddSelect:disabled {
+  background-color: var(--odd-surface-muted);
+  border-color: var(--odd-border);
+  color: var(--odd-faint);
+}
+
+.oddForm .oddLabel,
+.oddForm legend {
+  color: var(--odd-ink);
+  font-weight: 600;
+}
+
+.oddButton .oddLabel {
+  color: inherit;
+}
+
+/* Switches */
+.oddSwitchInput {
+  border-color: var(--odd-border-strong);
+  background: var(--odd-border-strong);
+  transition: background-color var(--odd-fast) var(--odd-ease), border-color var(--odd-fast) var(--odd-ease);
+}
+
+.oddSwitchInput::before {
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.22);
+}
+
+.oddSwitchInput:checked {
+  background: var(--odd-brand);
+  border-color: var(--odd-brand);
+}
+
+.oddCompactSwitchTrack {
+  background: var(--odd-border-strong);
+}
+
+.oddCompactSwitchTrack::after {
+  box-shadow: 0 1px 2px rgba(11, 18, 32, 0.22);
+}
+
+.oddCompactSwitch input:checked ~ .oddCompactSwitchTrack {
+  background: var(--odd-brand);
+}
+
+/* File Inputs & Dropzones */
+.oddFileInput::file-selector-button,
+.oddDrop input::file-selector-button,
+.oddScope .demo input[type="file"]::file-selector-button {
+  border: 1px solid var(--odd-border-strong);
+  border-radius: var(--odd-radius-sm);
+  background: var(--odd-surface);
+  color: var(--odd-ink);
+  font-weight: 600;
+  box-shadow: var(--odd-shadow-xs);
+  transition: border-color var(--odd-fast), background-color var(--odd-fast), color var(--odd-fast);
+}
+
+.oddFileInput::file-selector-button:hover,
+.oddDrop input::file-selector-button:hover {
+  border-color: var(--odd-brand);
+  color: var(--odd-brand);
+  background: var(--odd-brand-soft);
+}
+
+.oddDrop {
+  border: 1.5px dashed var(--odd-border-strong);
+  border-radius: var(--odd-radius-md);
+  background: var(--odd-surface-subtle);
+  padding: 1.25rem;
+  transition: border-color var(--odd-fast), background-color var(--odd-fast);
+}
+
+.oddDrop:hover {
+  border-color: var(--odd-brand);
+  background: var(--odd-brand-soft);
+}
+
+.oddDrop[data-odd-drag="true"] {
+  border-color: var(--odd-brand);
+  background: var(--odd-brand-soft);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--odd-brand-ring);
+}
+
+/* Chips */
+.oddChipList li {
+  border-color: var(--odd-border);
+  border-radius: var(--odd-radius-sm);
+  background: var(--odd-surface-subtle);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   05. Badges, Status Pills, Alerts, Dialogs, Avatars & Tables
+   -------------------------------------------------------------------------- */
+.oddBadge,
+.oddStatusPill {
+  border-radius: var(--odd-radius-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.oddBadge {
+  border-color: var(--odd-border);
+  background: var(--odd-surface-subtle);
+  color: var(--odd-ink-secondary);
+}
+
+.oddBadgeCore {
+  border-color: var(--odd-brand-border);
+  background: var(--odd-brand-soft);
+  color: var(--odd-brand);
+}
+
+.oddBadgeSuccess,
+.oddStatusPill.oddSuccess {
+  border-color: var(--odd-success-border);
+  background: var(--odd-success-bg);
+  color: var(--odd-success);
+}
+
+.oddBadgeWarning,
+.oddStatusPill.oddWarning {
+  border-color: var(--odd-warning-border);
+  background: var(--odd-warning-bg);
+  color: var(--odd-warning);
+}
+
+.oddBadgeError {
+  border-color: var(--odd-danger-border);
+  background: var(--odd-danger-bg);
+  color: var(--odd-danger);
+}
+
+.oddAlert {
+  border-radius: 10px;
+  border-color: var(--odd-border);
+  box-shadow: var(--odd-shadow-xs);
+}
+
+.oddAvatarSquare {
+  border-radius: var(--odd-radius-sm);
+}
+
+.oddDialog {
+  border: 1px solid var(--odd-border);
+  border-radius: var(--odd-radius-lg);
+  background: var(--odd-surface);
+  color: var(--odd-ink);
+  box-shadow: var(--odd-shadow-lg);
+}
+
+.oddDialog::backdrop {
+  background: rgba(9, 13, 19, 0.52);
+  backdrop-filter: blur(4px);
+}
+
+.oddDialogClose {
+  border-radius: var(--odd-radius-sm);
+}
+
+.oddTableScroll {
+  border-radius: 10px;
+  border-color: var(--odd-border);
+}
+
+.oddTable thead th {
+  background: var(--odd-surface-subtle);
+  color: var(--odd-ink-secondary);
+  font-weight: 650;
+}
+
+.oddDetails {
+  border-radius: 10px;
+  border-color: var(--odd-border);
+}
+
+/* Range track */
+.oddRangeTrack {
+  background: var(--odd-border);
+  border-radius: var(--odd-radius-pill);
+}
+
+.oddRangeTrack span {
+  background: var(--odd-brand);
+  border-radius: var(--odd-radius-pill);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oddButton,
+  .oddInput,
+  .oddTextarea,
+  .oddSelect,
+  .oddSwitchInput,
+  .oddDrop {
+    transition: none;
+  }
+}
