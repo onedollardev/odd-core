@@ -503,10 +503,6 @@ html {
 }
 html body {
   background-color: #fef08a !important;
-  background-image:
-    linear-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.08) 1px, transparent 1px) !important;
-  background-size: 22px 22px !important;
   color: #0f172a !important;
 }
 html .oddPanel,

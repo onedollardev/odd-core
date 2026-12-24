@@ -2658,8 +2658,6 @@ html {
 }
 html body {
   background-color: #f5f0e8 !important;
-  background-image: radial-gradient(#d6ccc0 1px, transparent 1px) !important;
-  background-size: 16px 16px !important;
   color: #292524 !important;
 }
 html .oddPanel,
